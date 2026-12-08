@@ -12,7 +12,7 @@ def main():
         print("---")
         doc.close()
         print(f"File '{sys.argv[1]}' closed.")
-    except FileNotFoundError as err:
+    except (FileNotFoundError, PermissionError) as err:
         print(f"Error opening file '{sys.argv[1]}': {err}")
 
 
