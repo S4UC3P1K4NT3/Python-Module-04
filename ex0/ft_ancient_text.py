@@ -1,15 +1,14 @@
 import sys
-import typing
 
 
-def main():
+def main() -> None:
     print(f"Accessing file '{sys.argv[1]}'")
     try:
-        doc = open(sys.argv[1], "r", encoding='utf-8')
+        doc = open(sys.argv[1], "r", encoding="utf-8")
         content = doc.read()
         print("---\n")
-        print(f"{content}")
-        print("---")
+        print(f"{content}", end='')
+        print("\n---")
         doc.close()
         print(f"File '{sys.argv[1]}' closed.")
     except (FileNotFoundError, PermissionError) as err:
