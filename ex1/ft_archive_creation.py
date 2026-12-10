@@ -7,7 +7,7 @@ def main() -> None:
         doc = open(sys.argv[1], "r", encoding="utf-8")
         content = doc.read()
         print("---\n")
-        print(f"{content}", end='')
+        print(f"{content}", end="")
         print("\n---")
         doc.close()
         print(f"File '{sys.argv[1]}' closed.\n")
@@ -27,13 +27,14 @@ def main() -> None:
             return
         filesave = open(namefile, "x")
         filesave.write(newcontent)
+        print(f"data saved in {namefile}")
 
     except (FileNotFoundError, PermissionError, TypeError) as err:
         print(f"Error opening file '{sys.argv[1]}': {err}")
     except FileExistsError:
-        doc = open(sys.argv[1], 'w')
+        doc = open(namefile, "w")
         doc.write(newcontent)
-        print(f"data saved in {sys.argv[1]}")
+        print(f"data saved in {namefile}")
 
 
 if __name__ == "__main__":
